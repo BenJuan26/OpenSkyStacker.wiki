@@ -13,6 +13,7 @@ After much frustration, I figured out how to correctly build LibRaw for MinGW an
 mingw32-make -f Makefile.mingw
 ```
 * The option `-DLIBRAW_NODLL` should already be specified, and it's necessary so that LibRaw builds to `lib/libraw.a` and not `bin/libraw.dll`.
+* Make sure that `LIBRAW_NODLL` is defined in the code referencing LibRaw, or you'll get linker errors.
 * Make sure that the compiled `libraw.a` is correctly linked in OpenSkyStacker's `.pro` file.
 * Make sure `libws2_32` is properly linked in OpenSkyStacker's `.pro` file. I was getting linker errors without it because LibRaw depends on it.
 
