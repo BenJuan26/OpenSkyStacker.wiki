@@ -18,3 +18,17 @@ mingw32-make -f Makefile.mingw
 * Make sure `libws2_32` is properly linked in OpenSkyStacker's `.pro` file. I was getting linker errors without it because LibRaw depends on it.
 
 If you need to perform additional steps, open an issue and we'll add them to the wiki.
+
+## Building the HFTI functions from Fortran
+
+Right now it's looking like it'll be much easier to use the existing version of HFTI instead of trying to port it to C++. Building and linking it isn't too difficult.
+
+HFTI is included in the FOCAS package, whose source can be found [here](http://iraf.noao.edu/iraf/ftp/pub/fitz/focas-linux.tar.gz). Gfortran is used to compile, and it can be found [here](https://gcc.gnu.org/wiki/GFortranBinaries). The three files are then compiled:
+
+```
+gfortran -c hfti.f
+gfortran -c h12.f
+gfortran -c diff.f
+```
+
+This will create `.o` files for each Fortran subroutine, which is then linked into the project and can be called from C++.
