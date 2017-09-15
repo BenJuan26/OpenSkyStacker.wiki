@@ -8,4 +8,4 @@ OpenSkyStacker is not unique in what it accomplishes, as there is other stacking
 
 ## Download
 
-The software can be downloaded for Windows, Mac, and Ubuntu from the [releases page](https://github.com/BenJuan26/OpenSkyStacker/releases). Users on other Linux distros can [build from source].
+The software can be downloaded for Windows, Mac, and Ubuntu from the [releases page](https://github.com/BenJuan26/OpenSkyStacker/releases). Users on other Linux distros can [[build from source]].
