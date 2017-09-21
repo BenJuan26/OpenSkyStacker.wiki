@@ -1,4 +1,4 @@
-## Dependencies
+# Dependencies
 
 This software depends on Qt5, OpenCV, and LibRaw. On Debian-like Linux distros, these can be installed by:
 
@@ -12,9 +12,9 @@ On Mac, these can be installed using Homebrew:
 brew install qt opencv libraw
 ```
 
-## Building
+# Building
 
-### Main program
+## Main program
 
 Use `qmake` to generate the `Makefile`:
 
@@ -30,7 +30,7 @@ make
 
 This will compile the program to the `bin/` directory.
 
-### FOCAS object files
+## FOCAS object files
 
 Precompiled objects of the FOCAS functions have been provided for Windows, Mac, and Linux (Ubuntu). If the object files don't work for you, you need to recompile them from the FORTRAN files provided.
 
@@ -45,7 +45,7 @@ If you get a compilation error about PIC, add `-fPIC` to the above commands.
 
 There were originally plans to port these functions to C++, which was nearly completed but halted due to difficulties porting the manipulation of array memory addresses.
 
-### Unit tests
+## Unit tests
 
 To build the test executable, run qmake with the addition of `CONFIG+=test`:
 
@@ -56,7 +56,7 @@ make
 
 The tests can then be run by executing `bin/testoss` or `bin/testoss.exe`. **Note**: No unit tests have been written at this time.
 
-## Releasing for Mac
+# Releasing for Mac
 
 Qt provides the somewhat-helpful `macdeployqt` program to deploy Qt apps for Mac. However, it's not perfect: in my experience it doesn't correctly change the absolute paths of some libraries. For that reason, two scripts are provided for deploying on Mac: [mac_deploy.sh](src/mac_deploy.sh) and [create_dmg.sh](src/create_dmg.sh). The former will run `macdeployqt` and fix anything it may have missed, and the latter will create a pretty DMG image ready for release.
 
