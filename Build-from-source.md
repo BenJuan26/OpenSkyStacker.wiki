@@ -1,38 +1,52 @@
 # Dependencies
 
-Dependencies must be installed prior to building OpenSkyStacker. On Debian-like Linux distros, these can be installed by:
+OpenSkyStacker depends on these packages:
+
+* Qt5
+* OpenCV
+* LibRaw
+* cfitsio and CCfits
+
+## Debian-like (Debian, Ubuntu, Mint)
 
 ```
 sudo apt-get install qt5-default libopencv-dev libraw-dev libccfits-dev
 ```
 
-On Mac, these can be installed using Homebrew:
+## macOS
 
 ```
 brew install qt opencv libraw ccfits
 ```
 
+## CentOS, RHEL
+
+```bash
+sudo yum groupinstall "Development Tools"
+sudo yum install qt5-qtbase-devel.x86_64 opencv-devel.x86_64 LibRaw-devel.x86_64 wget
+# Download, build, and install cfitsio
+wget http://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio3420.tar.gz
+tar -zxvf cfitsio3420.tar.gz && cd cfitsio
+./configure --prefix=/usr --libdir=/usr/lib64 && make shared && sudo make install && cd ..
+# Download, build, and install ccfits
+wget https://heasarc.gsfc.nasa.gov/docs/software/fitsio/ccfits/CCfits-2.5.tar.gz
+tar -zxvf CCfits-2.5.tar.gz && cd CCfits
+./configure --prefix=/usr --libdir=/usr/lib64 && make && sudo make install && cd ..
+```
+
 # Building
 
-## Main program
-
-Use `qmake` to generate the `Makefile`:
+This project uses `qmake` to generate Makefiles. `PREFIX` and `LIBDIR` default to `/usr/local` and `/usr/local/lib` respectively, but can be overridden. Example:
 
 ```
-qmake qt=qt5
+qmake PREFIX=/usr LIBDIR=/usr/lib64
 ```
 
-Then use `make` to build OpenSkyStacker:
+Then use `make` to build and `make install` to install. You should now be able to run `openskystacker` for the GUI application and `oss_cl` for the command line application.
 
-```
-make
-```
+# FOCAS object files
 
-This will compile the program to the `bin/` directory.
-
-## FOCAS object files
-
-Precompiled objects of the FOCAS functions have been provided for Windows, Mac, and Linux (Ubuntu). If the object files don't work for you, you need to recompile them from the FORTRAN files provided.
+Precompiled objects of the FOCAS functions have been provided for Windows, Mac, and Linux. If the object files don't work for you, you need to recompile them from the FORTRAN files provided.
 
 ```
 cd src/3rdparty/focas
@@ -43,18 +57,7 @@ gfortran -c hfti.f
 
 If you get a compilation error about PIC, add `-fPIC` to the above commands.
 
-There were originally plans to port these functions to C++, which was nearly completed but halted due to difficulties porting the manipulation of array memory addresses.
-
-## Unit tests
-
-To build the test executable, run qmake with the addition of `CONFIG+=test`:
-
-```
-qmake CONFIG+=test
-make
-```
-
-The tests can then be run by executing `bin/testoss` or `bin/testoss.exe`.
+There were originally plans to port these functions to C++, which was nearly completed but halted due to difficulties porting the manipulation of array memory addresses (see [issue #23](https://github.com/BenJuan26/OpenSkyStacker/issues/23)).
 
 # Releasing for Mac
 
