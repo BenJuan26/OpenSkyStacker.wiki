@@ -20,7 +20,7 @@ sudo apt-get install qt5-default libraw-dev libccfits-dev
 wget https://github.com/opencv/opencv/archive/3.3.0.tar.gz -O opencv-3.3.0.tar.gz
 tar -zxvf opencv-3.3.0.tar.gz && cd opencv-3.3.0 && mkdir build && cd build
 cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr ..
-make && sudo make install && sudo ldconfig & cd ..
+make && sudo make install && sudo ldconfig && cd ..
 ```
 
 ## CentOS, RHEL
