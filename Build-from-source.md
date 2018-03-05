@@ -33,7 +33,7 @@ sudo yum install qt5-qtbase-devel LibRaw-devel wget
 wget https://github.com/opencv/opencv/archive/3.3.0.tar.gz -O opencv-3.3.0.tar.gz
 tar -zxvf opencv-3.3.0.tar.gz && cd opencv-3.3.0 && mkdir build && cd build
 cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr -D OPENCV_LIB_INSTALL_PATH=lib64 ..
-make && sudo make install && sudo ldconfig & cd ..
+make && sudo make install && sudo ldconfig && cd ..
 
 # Download, build, and install cfitsio
 wget http://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio3420.tar.gz
