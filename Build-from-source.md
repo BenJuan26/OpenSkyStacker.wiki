@@ -48,13 +48,19 @@ tar -zxvf CCfits-2.5.tar.gz && cd CCfits
 
 # Building
 
-This project uses `qmake` to generate Makefiles. `PREFIX` and `LIBDIR` default to `/usr/local` and `/usr/local/lib` respectively, but can be overridden. Example:
+This project uses `qmake` to generate Makefiles and `make` to compile. In most cases you can simply run:
+
+```
+qmake && make && make install
+```
+
+In some cases you will need to set `PREFIX` and `LIBDIR` for compilation and installation to work correctly. They default to `/usr/local` and `/usr/local/lib` respectively, but can be overridden. Example:
 
 ```
 qmake PREFIX=/usr LIBDIR=/usr/lib64
 ```
 
-Then use `make` to build and `make install` to install. You should now be able to run `openskystacker` for the GUI application and `openskystacker-cl` for the command line application.
+Once everything is compiled and installed, you should be able to run `openskystacker` for the GUI application and `openskystacker-cl` for the command line application.
 
 # FOCAS object files
 
