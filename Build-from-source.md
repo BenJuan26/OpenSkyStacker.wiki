@@ -16,7 +16,7 @@ brew install qt opencv libraw ccfits
 ## Debian-like (Debian, Ubuntu, Mint)
 
 ```
-sudo apt-get install qt5-default libraw-dev libccfits-dev cmake
+sudo apt-get install qt5-default libraw-dev libccfits-dev cmake build-essential
 wget https://github.com/opencv/opencv/archive/3.3.0.tar.gz -O opencv-3.3.0.tar.gz
 tar -zxvf opencv-3.3.0.tar.gz && cd opencv-3.3.0 && mkdir build && cd build
 cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr ..
